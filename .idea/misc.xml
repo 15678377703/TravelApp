@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/TravelApp/app/src/main/res/layout/activity_main.xml" value="0.17135416666666667" />
+        <entry key="..\:/TravelApp/app/src/main/res/layout/activity_music.xml" value="0.1" />
+        <entry key="..\:/TravelApp/app/src/main/res/layout/activity_travel.xml" value="0.1" />
+        <entry key="..\:/TravelApp/app/src/main/res/layout/activity_vlog.xml" value="0.1" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_16" project-jdk-name="JDK" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>
