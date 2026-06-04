@@ -3,46 +3,74 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="#f5f5f5">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="🎵 音乐收藏"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:textColor="#333333" />
 
-    <EditText
-        android:id="@+id/et_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="歌名"
-        android:layout_marginTop="16dp" />
+        android:orientation="vertical"
+        android:background="#ffffff"
+        android:padding="16dp"
+        android:layout_marginTop="16dp"
+        android:elevation="2dp">
 
-    <EditText
-        android:id="@+id/et_artist"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="歌手" />
+        <EditText
+            android:id="@+id/et_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="歌名"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
 
-    <EditText
-        android:id="@+id/et_album"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="专辑" />
+        <EditText
+            android:id="@+id/et_artist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="歌手"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
 
-    <EditText
-        android:id="@+id/et_url"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="音乐链接" />
+        <EditText
+            android:id="@+id/et_album"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="专辑"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
 
-    <Button
-        android:id="@+id/btn_add"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="添加音乐"
-        android:layout_marginTop="16dp" />
+        <EditText
+            android:id="@+id/et_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="音乐链接（点击播放按钮跳转）"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
+
+        <Button
+            android:id="@+id/btn_add"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="添加音乐"
+            android:background="#667eea"
+            android:textColor="#ffffff"
+            android:padding="12dp"
+            android:layout_marginTop="16dp"
+            android:textSize="16sp" />
+
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_music"

@@ -1,6 +1,8 @@
 package com.example.travelapp.activity;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -30,6 +32,7 @@ public class TravelActivity extends AppCompatActivity {
     private List<Travel> travelList = new ArrayList<>();
     private TravelAdapter adapter;
     private ApiService apiService;
+    private boolean hasShownHint = false;  // 提示标记，只显示一次
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +49,15 @@ public class TravelActivity extends AppCompatActivity {
         adapter = new TravelAdapter(travelList);
         rvTravel.setAdapter(adapter);
 
+        // 显示操作提示（只显示一次）
+        if (!hasShownHint) {
+            Toast.makeText(this, "💡 提示：单击列表项可编辑，长按可删除", Toast.LENGTH_LONG).show();
+            hasShownHint = true;
+        }
+
         // ⚠️ 改成你的电脑IP
         Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl("http://10.200.159.72:8080/")
+                .baseUrl("http://172.20.10.4:8080/")
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
         apiService = retrofit.create(ApiService.class);
@@ -98,7 +107,7 @@ public class TravelActivity extends AppCompatActivity {
                     etTitle.setText("");
                     etLocation.setText("");
                     etContent.setText("");
-                    loadTravels();  // 重新加载数据，实现同步
+                    loadTravels();
                 } else {
                     Toast.makeText(TravelActivity.this, "添加失败: " + response.code(), Toast.LENGTH_SHORT).show();
                 }
@@ -111,24 +120,86 @@ public class TravelActivity extends AppCompatActivity {
         });
     }
 
-    private void deleteTravel(Long id, int position) {
-        apiService.deleteTravel(id).enqueue(new Callback<Void>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if (response.isSuccessful()) {
-                    Toast.makeText(TravelActivity.this, "删除成功", Toast.LENGTH_SHORT).show();
-                    travelList.remove(position);
-                    adapter.notifyItemRemoved(position);
-                } else {
-                    Toast.makeText(TravelActivity.this, "删除失败", Toast.LENGTH_SHORT).show();
-                }
+    // 编辑旅行记录（点击编辑）
+    private void editTravel(Travel travel, int position) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_edit_travel, null);
+        builder.setView(view);
+
+        EditText etEditTitle = view.findViewById(R.id.et_edit_title);
+        EditText etEditLocation = view.findViewById(R.id.et_edit_location);
+        EditText etEditContent = view.findViewById(R.id.et_edit_content);
+        Button btnSave = view.findViewById(R.id.btn_save);
+        Button btnCancel = view.findViewById(R.id.btn_cancel);
+
+        etEditTitle.setText(travel.getTitle());
+        etEditLocation.setText(travel.getLocation());
+        etEditContent.setText(travel.getContent());
+
+        AlertDialog dialog = builder.create();
+
+        btnSave.setOnClickListener(v -> {
+            String newTitle = etEditTitle.getText().toString().trim();
+            String newLocation = etEditLocation.getText().toString().trim();
+            String newContent = etEditContent.getText().toString().trim();
+
+            if (newTitle.isEmpty()) {
+                Toast.makeText(TravelActivity.this, "标题不能为空", Toast.LENGTH_SHORT).show();
+                return;
             }
 
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(TravelActivity.this, "删除失败: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-            }
+            travel.setTitle(newTitle);
+            travel.setLocation(newLocation);
+            travel.setContent(newContent);
+
+            apiService.updateTravel(travel.getId(), travel).enqueue(new Callback<Travel>() {
+                @Override
+                public void onResponse(Call<Travel> call, Response<Travel> response) {
+                    if (response.isSuccessful()) {
+                        Toast.makeText(TravelActivity.this, "修改成功", Toast.LENGTH_SHORT).show();
+                        loadTravels();
+                        dialog.dismiss();
+                    } else {
+                        Toast.makeText(TravelActivity.this, "修改失败: " + response.code(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<Travel> call, Throwable t) {
+                    Toast.makeText(TravelActivity.this, "修改失败: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
         });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
+    }
+
+    private void deleteTravel(Long id, int position) {
+        new AlertDialog.Builder(this)
+                .setTitle("确认删除")
+                .setMessage("确定要删除这条记录吗？")
+                .setPositiveButton("删除", (dialog, which) -> {
+                    apiService.deleteTravel(id).enqueue(new Callback<Void>() {
+                        @Override
+                        public void onResponse(Call<Void> call, Response<Void> response) {
+                            if (response.isSuccessful()) {
+                                Toast.makeText(TravelActivity.this, "删除成功", Toast.LENGTH_SHORT).show();
+                                travelList.remove(position);
+                                adapter.notifyItemRemoved(position);
+                            } else {
+                                Toast.makeText(TravelActivity.this, "删除失败", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Call<Void> call, Throwable t) {
+                            Toast.makeText(TravelActivity.this, "删除失败: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     // RecyclerView Adapter
@@ -152,8 +223,12 @@ public class TravelActivity extends AppCompatActivity {
             holder.tvTitle.setText(travel.getTitle() + " - " + travel.getLocation());
             holder.tvContent.setText(travel.getContent() != null ? travel.getContent() : "无心得");
 
-            // 长按删除
+            // 单击编辑
+            holder.itemView.setOnClickListener(v -> editTravel(travel, position));
+
+            // 长按删除（带提示）
             holder.itemView.setOnLongClickListener(v -> {
+                Toast.makeText(TravelActivity.this, "🗑️ 长按删除：" + travel.getTitle(), Toast.LENGTH_SHORT).show();
                 deleteTravel(travel.getId(), position);
                 return true;
             });

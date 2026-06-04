@@ -6,7 +6,19 @@
     android:gravity="center"
     android:padding="32dp">
 
+    <!-- 欢迎文字 -->
     <TextView
+        android:id="@+id/tv_welcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="欢迎回来"
+        android:textSize="16sp"
+        android:textColor="@android:color/darker_gray"
+        android:layout_marginBottom="8dp" />
+
+    <!-- 标题 -->
+    <TextView
+        android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="旅行音乐记忆"
@@ -14,6 +26,7 @@
         android:textStyle="bold"
         android:layout_marginBottom="48dp" />
 
+    <!-- 功能按钮 -->
     <Button
         android:id="@+id/btn_travel"
         android:layout_width="match_parent"
@@ -32,6 +45,16 @@
         android:id="@+id/btn_vlog"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Vlog论坛" />
+        android:text="Vlog论坛"
+        android:layout_marginBottom="48dp" />
+
+    <!-- 退出登录按钮 -->
+    <Button
+        android:id="@+id/btn_logout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="退出登录"
+        android:backgroundTint="@android:color/holo_red_dark"
+        android:textColor="@android:color/white" />
 
 </LinearLayout>

@@ -3,35 +3,64 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="#f5f5f5">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="📹 Vlog论坛"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:textColor="#333333" />
 
-    <EditText
-        android:id="@+id/et_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="标题"
-        android:layout_marginTop="16dp" />
+        android:orientation="vertical"
+        android:background="#ffffff"
+        android:padding="16dp"
+        android:layout_marginTop="16dp">
 
-    <EditText
-        android:id="@+id/et_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="描述"
-        android:lines="2" />
+        <EditText
+            android:id="@+id/et_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="标题"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
 
-    <Button
-        android:id="@+id/btn_add"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="发布Vlog"
-        android:layout_marginTop="16dp" />
+        <EditText
+            android:id="@+id/et_video_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="视频链接（点击播放按钮跳转）"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa" />
+
+        <EditText
+            android:id="@+id/et_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="描述"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#f8f9fa"
+            android:lines="2" />
+
+        <Button
+            android:id="@+id/btn_add"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="发布 Vlog"
+            android:background="#667eea"
+            android:textColor="#ffffff"
+            android:padding="12dp"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_vlog"
